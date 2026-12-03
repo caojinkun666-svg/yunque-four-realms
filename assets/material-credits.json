@@ -1,0 +1,86 @@
+[
+  {
+    "name": "legacy_wood",
+    "id": "medieval_wood",
+    "url": "https://polyhaven.com/a/medieval_wood",
+    "license": "CC0",
+    "active": false
+  },
+  {
+    "name": "rock",
+    "id": "rock_boulder_cracked",
+    "url": "https://polyhaven.com/a/rock_boulder_cracked",
+    "license": "CC0"
+  },
+  {
+    "name": "ground",
+    "id": "aerial_grass_rock",
+    "url": "https://polyhaven.com/a/aerial_grass_rock",
+    "license": "CC0"
+  },
+  {
+    "name": "stone",
+    "id": "monastery_stone_floor",
+    "url": "https://polyhaven.com/a/monastery_stone_floor",
+    "license": "CC0"
+  },
+  {
+    "name": "roof",
+    "id": "grey_roof_tiles",
+    "url": "https://polyhaven.com/a/grey_roof_tiles",
+    "license": "CC0"
+  },
+  {
+    "name": "timber",
+    "file": "timber-diff.png",
+    "source": "OpenAI ImageGen",
+    "promptRecord": "IMAGEGEN-PROMPTS.md",
+    "active": true
+  },
+  {
+    "name": "hero-outfit-imagegen",
+    "file": "hero-imagegen-atlas.png",
+    "source": "OpenAI ImageGen",
+    "reference": "用户提供古风少年六视图",
+    "active": false,
+    "usage": "red/cream/pants quadrants; first face quadrant superseded"
+  },
+  {
+    "name": "hero-face-hair-imagegen",
+    "file": "hero-face-hair-imagegen.png",
+    "source": "OpenAI ImageGen",
+    "reference": "用户提供古风少年六视图",
+    "active": false,
+    "usage": "left face diffuse projection; right dark hair fiber texture"
+  },
+  {
+    "name": "user-provided-hero",
+    "file": "reference-hero.glb",
+    "source": "用户提供原始 GLB",
+    "active": false,
+    "geometry": "unaltered vertex count, topology, UVs and material maps; local basic skin binding"
+  },
+  {
+    "name": "native-wuxia-hero",
+    "file": "wuxia-hero.glb",
+    "source": "用户提供：主人公武侠人物3d模型.glb",
+    "active": true,
+    "geometry": "original 262512 vertices; native 41-bone skeleton and skin weights preserved",
+    "animation": "local world-space joint aiming and two-link leg IK"
+  },
+  {
+    "name": "npc-wuxia",
+    "file": "wuxia-npc.glb",
+    "source": "用户提供：3d模型 侠客角色.glb",
+    "active": true,
+    "nativeRig": true
+  },
+  {
+    "name": "wind-grass",
+    "file": "wind-grass-imagegen.png",
+    "source": "OpenAI ImageGen",
+    "active": true,
+    "promptRecord": "IMAGEGEN-PROMPTS.md",
+    "animation": "root-anchored instanced vertex wind shader"
+  }
+]

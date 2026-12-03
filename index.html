@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>云阙 · 四境漫游</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b2028;color:ivory;font:16px/1.6 system-ui}#cover,iframe,.art,canvas{position:fixed;inset:0;width:100%;height:100%;border:0}#cover{overflow:hidden;z-index:2;background:#10282c}.art{background:linear-gradient(90deg,#051b2680,transparent 75%),url('云阙全息星环.png') center/cover;animation:approach 9s ease-out both}canvas{pointer-events:none}.panel{position:absolute;left:8vw;bottom:18vh}.panel h1{font:500 clamp(64px,9vw,145px)/1.05 STSong,SimSun,serif;letter-spacing:.15em;margin:0 0 .27em;text-shadow:0 3px 26px #00151e}.panel label{display:block;color:#d9e7e4;margin:0 0 8px}.controls{display:flex;gap:10px;flex-wrap:wrap}select,button{font:inherit;padding:10px 18px;border:1px solid #95acaa;border-radius:4px;background:#132e35;color:white}button{background:#f2ddac;color:#1b302f;cursor:pointer;border-color:#eed093}button:focus-visible,select:focus-visible{outline:3px solid white}#status{margin-top:10px}.panel p{font-family:serif;letter-spacing:.24em;color:#eddbb6;margin:0 0 24px}#music,#screen{position:fixed;right:16px;bottom:110px;z-index:1;background:#213f46;color:white;font-size:13px;padding:7px 12px}@keyframes approach{from{transform:scale(1.065);filter:brightness(.55)}to{transform:scale(1);filter:brightness(1)}}@media(prefers-reduced-motion:reduce){.art{animation:none}}
+
+#cover{transition:opacity .46s ease}.leaving{opacity:0;pointer-events:none}
+#cover.loading .controls,#cover.loading label{display:none}
+#cover.loading .panel:after{content:"";display:block;width:200px;height:2px;margin-top:14px;background:linear-gradient(90deg,transparent,#98ffff,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:scan 1.6s linear infinite}
+@keyframes scan{from{background-position:-100% 0}to{background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){#cover.loading .panel:after{animation:none}}
+#music{right:80px}</style>
+<body><iframe id="game" title="云阙三维场景" hidden></iframe><audio id="bgm" loop preload="none"></audio><button id="music" hidden aria-pressed="true">音乐开</button><button id="screen" hidden>全屏</button><main id="cover"><div class="art"></div><canvas aria-hidden="true"></canvas><section class="panel"><h1>云阙</h1><p>四境漫游</p><label for="realm">选择初始场景</label><div class="controls"><select id="realm"><option>山水木塔</option><option>赛博夜城</option><option>冰雪木塔</option><option>海底世界</option></select><button id="start">进入游戏 ↗</button><button id="immersive">全屏进入</button></div><p style="margin-top:1em"><a style="color:#eee5cc" href="watch/">观看墨斗导览视频</a></p><div id="status" role="status"></div></section></main>
+<script>
+const files=['云阙·山水木塔.html','云阙·赛博朋克夜城.html','云阙·冰雪木塔.html','云阙·海底木塔.html'];
+const realm=document.querySelector('#realm'),game=document.querySelector('#game'),cover=document.querySelector('#cover'),screenButton=document.querySelector('#screen');
+realm.selectedIndex=Math.max(0,Math.min(files.length-1,Number(location.hash.slice(1))||0));
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),dust=Array.from({length:95},()=>[Math.random(),Math.random(),Math.random()]);let raf;
+function paint(ms){const w=innerWidth,h=innerHeight,t=ms/1000;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}ctx.clearRect(0,0,w,h);
+ for(const [a,b,c] of dust){ctx.fillStyle='rgba(177,239,238,'+(.24+.32*Math.sin(t+c*6)**2)+')';ctx.beginPath();ctx.arc((a*w+t*(4+c*8))%w,h-(b*h+t*(4+c*10))%h,.6+c*1.1,0,6.29);ctx.fill()}
+ ctx.save();ctx.translate(w*.74,h*.2);ctx.rotate(-.3);for(let i=0;i<3;i++){ctx.beginPath();const angle=t*.16+i*2.1;ctx.ellipse(0,0,w*.20,h*.105,0,angle,angle+.46);ctx.strokeStyle='rgba(118,241,241,.5)';ctx.shadowBlur=9;ctx.shadowColor='#a8ffff';ctx.stroke()}ctx.restore();raf=requestAnimationFrame(paint)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(paint);
+function toggleFull(){return document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+document.addEventListener('fullscreenchange',()=>screenButton.textContent=document.fullscreenElement?'退出全屏':'全屏');
+screenButton.onclick=()=>toggleFull().catch(()=>{});
+async function enter(full){if(full&&!document.fullscreenElement){try{await toggleFull()}catch{document.querySelector('#status').textContent='浏览器未允许全屏，可选择「进入游戏」或在独立浏览器打开。';return}}loadRealm(realm.selectedIndex)}
+const tracks=['01古.m4a','02赛博.mp3','03雪.mp3','04海.mp3'];
+const bgm=document.querySelector('#bgm'),music=document.querySelector('#music');
+bgm.volume=.60;
+let track=-1,musicEnabled=true;
+function syncMusic(){
+  const enabled=musicEnabled&&!bgm.paused;
+  music.textContent=enabled?'音乐开':'音乐关';
+  music.setAttribute('aria-pressed',String(enabled));
+}
+function playMusic(index){
+  if(index!==track){track=index;bgm.src='场景音乐/'+tracks[index];}
+  if(musicEnabled)bgm.play().catch(syncMusic);
+}
+bgm.addEventListener('playing',syncMusic);bgm.addEventListener('pause',syncMusic);
+music.onclick=()=>{
+  musicEnabled=bgm.paused;
+  if(musicEnabled)playMusic(track);else bgm.pause();
+  game.focus();
+};
+let serial=0,timer,fade;
+const status=document.querySelector('#status');
+function recover(text){
+  clearTimeout(timer);clearTimeout(fade);
+  cover.classList.remove('loading','leaving');cover.hidden=false;status.textContent=text;
+}
+function loadRealm(index){
+  if(!Number.isInteger(index)||!files[index])return;
+  clearTimeout(timer);clearTimeout(fade);realm.selectedIndex=index;playMusic(index);
+  if(cover.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(paint);
+  cover.hidden=false;cover.classList.remove('leaving');cover.classList.add('loading');
+  status.textContent='正在进入'+realm.options[index].text;
+  music.hidden=true;screenButton.hidden=true;game.hidden=false;game.src=files[index]+'?visit='+ ++serial;
+  timer=setTimeout(()=>recover('载入时间较长，可重新进入或选择其他场景。'),120000);
+}
+window.addEventListener('message',event=>{
+  const msg=event.data;
+  if(event.source!==game.contentWindow||msg?.channel!=='realm-cover'||msg.token!=='?visit='+serial)return;
+  if(msg.type==='switch'){loadRealm(msg.value);return}
+  if(msg.type==='failed'){recover(msg.value||'场景载入失败，请重试。');return}
+  if(msg.type==='progress'){status.textContent=realm.options[realm.selectedIndex].text+' · '+msg.value;return}
+  if(msg.type==='ready'){
+    clearTimeout(timer);cover.classList.add('leaving');
+    fade=setTimeout(()=>{cover.hidden=true;cover.classList.remove('loading','leaving');cancelAnimationFrame(raf);music.hidden=false;screenButton.hidden=false;game.focus()},470);
+  }
+});
+document.querySelector('#start').onclick=()=>enter(false);document.querySelector('#immersive').onclick=()=>enter(true);
+</script></body></html>

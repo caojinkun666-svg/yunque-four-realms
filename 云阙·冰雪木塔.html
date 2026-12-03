@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><script>if(self===top)location.replace("./index.html#2");</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163743"><title>云阙 · 雪落云阙</title><link rel="stylesheet" href="snow.css"><style>#full{display:none!important}.scene-menu{position:relative;color:#fff;pointer-events:auto;font:14px/1.5 system-ui;white-space:nowrap}.scene-menu summary,.scene-menu nav{background:#203942;border:1px solid #92aaaf;border-radius:8px}.scene-menu summary{cursor:pointer;padding:6px 12px}.scene-menu nav{position:absolute;right:0;top:calc(100% + 5px);padding:4px;min-width:110px}.scene-menu a{display:block;padding:8px;color:white;text-decoration:none}.scene-menu a:hover,.scene-menu a:focus-visible,.scene-menu a[aria-current]{background:#47616b;border-radius:4px}@media(max-width:780px){.scene-menu{position:fixed;right:12px;top:65px}}</style></head><body>
+<main id="world"><div id="viewport"></div><div class="vignette"></div><header><a class="brand" href="./"><span class="seal">云<br>阙</span><span>云阙<small>THE WINTER PAGODA</small></span></a><div class="top"><details class="scene-menu"><summary>切换场景</summary><nav aria-label="切换场景"><a href="./云阙·山水木塔.html">山水木塔</a><a href="./云阙·赛博朋克夜城.html">赛博夜城</a><a href="./云阙·冰雪木塔.html" aria-current="page">冰雪木塔</a><a href="./云阙·海底木塔.html">海底世界</a></nav></details><span id="region">云阙古塔 · 南麓</span><span class="dot"></span><button id="journal">木塔手记 0 / 9</button><button id="quality">画质 · 高</button><button id="help" aria-label="操作指南">?</button></div></header>
+<section class="intro" id="intro"><span>山海纪 / 冬境</span><h1>雪落千山，<br>塔灯犹暖。</h1><p>循着檐下的灯火，走进风雪中的木塔。</p><button id="start">踏雪入境 <span>↗</span></button></section>
+<aside class="destinations"><small>山海坐标</small><button data-poi="tower" class="selected"><i>01</i>云阙古塔<span>THE PAGODA</span></button><button data-poi="entrance"><i>↗</i>入塔探访<span>ENTER THE PAGODA</span></button><button data-poi="lake"><i>02</i>镜湖听风<span>MIRROR LAKE</span></button><button data-poi="bridge"><i>⌒</i>云溪石桥<span>THE STONE BRIDGE</span></button><button data-poi="falls"><i>03</i>飞瀑云涧<span>CLOUD FALLS</span></button><button data-poi="gate"><i>04</i>天枢星门<span>THE STARGATE</span></button><button data-poi="ridge"><i>05</i>苍岚山径<span>MOUNTAIN TRAIL</span></button></aside>
+<aside class="compass"><span id="bearing">N</span><div id="compass-rose">✧</div><small id="azimuth">000°</small></aside>
+<button id="interact" hidden></button><div id="scene-transition"><span>云阙 · 木塔文化</span><strong>步入木塔</strong><small>山海之外，木构之内</small></div><div id="toast" role="status" aria-live="polite"></div>
+<section class="map-card"><canvas id="minimap" width="180" height="180" aria-label="探索地图"></canvas><div><span>探索者</span><small id="coord">0 / 0</small></div></section>
+<nav class="tools"><button id="mode">◉<span>人物视角</span></button><button id="tour">◎<span>环塔巡游</span></button><button id="fog" class="on">≋<span>山间云雾</span></button><button id="capture">▣<span>留影</span></button><button id="full">⛶<span>全屏</span></button></nav>
+<footer><span><kbd>W A S D</kbd> 行走 <b>·</b> <kbd>Shift</kbd> 奔跑 <b>·</b> <kbd>空格</kbd> 跳跃 <b>·</b> 拖动环顾 <b>·</b> 滚轮缩放 <b>·</b> <kbd>E</kbd> 交谈 <b>·</b> <kbd>V</kbd> 切换视角</span><small id="status">实时三维 / PC 高画质</small></footer>
+<div id="loading"><span class="loading-seal">阙</span><p>山海正在苏醒</p><div class="bar"><i id="progress"></i></div><small id="load-status">载入材质与三维人物</small></div>
+<div class="dpad"><button data-key="arrowup">↑</button><button data-key="arrowleft">←</button><button data-key="arrowdown">↓</button><button data-key="arrowright">→</button></div></main>
+<dialog id="culture-dialog"><button id="culture-close" aria-label="关闭对话">×</button><small id="culture-role"></small><h2 id="culture-heading"></h2><div id="culture-body"></div><p class="culture-footer">虚拟向导 · 资料见各条目来源</p></dialog><dialog id="guide"><button id="close" aria-label="关闭">×</button><small>山海漫游指南</small><h2>亲身走进这片天地。</h2><p><strong>WASD / 方向键</strong>：行走，按住 <strong>Shift</strong> 奔跑，<strong>空格</strong> 跳跃。首次移动进入人物随行视角。</p><p><strong>拖动画面</strong>：向右拖向右看，向上拖向上看，支持 360° 环顾；<strong>滚轮</strong>：拉近 / 拉远；<strong>V</strong>：人物随行与古塔观景视角切换。</p><div class="look-options"><label><input id="invert-x" type="checkbox"> 反转水平视角</label><label><input id="invert-y" type="checkbox"> 反转垂直视角</label></div><p>走近木塔门口会自动进入独立室内场景；从室内门洞返回塔外。靠近 NPC 按 <strong>E</strong> 交谈，学到的知识会收入右上角的“木塔手记”。左侧坐标可以传送至古塔、湖畔、瀑布、星门和山径。右下角可开启环塔巡游、关闭云雾、保存截图。<strong>R</strong> 回到古塔。</p><p>镜湖与河道已经封冻，可以从岸边步行或奔跑至湖心。台阶与平台边缘可以正常跨步或落下；真实墙体、桥栏和陡峭山壁会阻挡通行。机器人向导墨斗将带你完成“云阙旧约”：塔前接图、湖畔问路、踏冰寻铃、塔内补图，再归还旧图。故事为虚构演绎，木塔知识条目另附真实资料来源。建议使用桌面浏览器与独立显卡；“画质”按钮可切换高画质和流畅模式。</p></dialog>
+<script>window.REALM_ASSETS={};</script><script src="snow.js"></script><script>(function connectCover(){
+  const send=(type,value)=>parent.postMessage({channel:'realm-cover',type,value,token:location.search},'*');
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('.scene-menu a');
+    if(!link)return;
+    event.preventDefault();
+    send('switch',Array.from(link.parentNode.children).indexOf(link));
+  });
+  const loading=document.querySelector('#loading');
+  function progress(){
+    if(!loading?.isConnected && window.realisticRealm){send('ready');observer.disconnect();return}
+    const text=document.querySelector('#load-status')?.textContent;
+    if(loading?.querySelector('p')?.textContent.includes('问题'))send('failed',text);
+    else if(text)send('progress',text);
+  }
+  const observer=new MutationObserver(progress);
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+  progress();
+})();</script></body></html>
